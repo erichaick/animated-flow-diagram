@@ -1,0 +1,12 @@
+{
+  "name": "erichaick",
+  "owner": { "name": "erichaick" },
+  "plugins": [
+    {
+      "name": "animated-flow-diagram",
+      "source": "./",
+      "description": "Animated flow diagrams — looping workflows and pipelines with travelling packets, as self-contained HTML or React + TypeScript.",
+      "version": "1.0.0"
+    }
+  ]
+}

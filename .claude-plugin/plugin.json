@@ -1,0 +1,9 @@
+{
+  "name": "animated-flow-diagram",
+  "description": "Animated flow diagrams — looping workflows and pipelines with travelling packets, as self-contained HTML or React + TypeScript.",
+  "version": "1.0.0",
+  "author": { "name": "erichaick" },
+  "homepage": "https://github.com/erichaick/animated-flow-diagram",
+  "license": "MIT",
+  "keywords": ["diagram", "flowchart", "animation", "workflow", "visualisation"]
+}

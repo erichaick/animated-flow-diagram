@@ -13,18 +13,33 @@ component.
 
 ## Install
 
-Clone into your agent's skills directory:
+**Any agent (Claude Code, Codex, Cursor, …) — one command:**
 
 ```sh
-# Claude Code
-git clone https://github.com/erichaick/animated-flow-diagram ~/.claude/skills/animated-flow-diagram
-
-# Codex
-git clone https://github.com/erichaick/animated-flow-diagram ~/.codex/skills/animated-flow-diagram
+npx skills add erichaick/animated-flow-diagram
 ```
 
-Or copy the folder into a project's `.claude/skills/` (Claude Code) to
-share it with your team via the repo.
+**Claude Code plugin:**
+
+```sh
+/plugin marketplace add erichaick/animated-flow-diagram
+/plugin install animated-flow-diagram@erichaick
+```
+
+**Manual:**
+
+```sh
+git clone https://github.com/erichaick/animated-flow-diagram /tmp/animated-flow-diagram
+cp -r /tmp/animated-flow-diagram/skills/animated-flow-diagram ~/.claude/skills/   # Claude Code
+cp -r /tmp/animated-flow-diagram/skills/animated-flow-diagram ~/.agents/skills/   # Codex
+```
+
+Or copy `skills/animated-flow-diagram/` into a project's `.claude/skills/`
+(Claude Code) or `.agents/skills/` (Codex) to share it with your team via
+the repo.
+
+**Live demo:** open `examples/sdlc-loop.html` in a browser, or see the
+[hosted demo](https://erichaick.github.io/animated-flow-diagram/).
 
 ## Use
 
