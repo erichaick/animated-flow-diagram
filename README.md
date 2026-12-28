@@ -9,6 +9,8 @@ The diagram itself is defined by a small JSON spec, rendered either as a
 single self-contained HTML file (default) or as a React + TypeScript
 component.
 
+![Animated flow diagram demo](docs/demo.svg)
+
 ![Layouts: loop, linear, branch, hub](https://img.shields.io/badge/layouts-loop%20%C2%B7%20linear%20%C2%B7%20branch%20%C2%B7%20hub-blue)
 
 ## Install
@@ -56,8 +58,10 @@ Ask your agent for a diagram in plain language:
 The agent writes a JSON spec, renders it, and hands you:
 
 - **`<name>.html`** — one self-contained file, no dependencies, works
-  offline. Includes play/pause, step, speed, dark/light theme, and a 9:16
-  record mode for screen-recording vertical video.
+  offline. Includes play/pause, step, speed, dark/light theme, a 9:16
+  record mode for screen-recording vertical video, and one-click export:
+  **PNG** and **SVG** snapshots for docs/slides, and **Mermaid** source
+  (copied to clipboard) for wikis and READMEs.
 - **`<name>.json`** — the spec. Hand-edit it and ask the agent to
   re-render, or tweak colours/labels yourself.
 - **React + TypeScript** (on request) — `assets/react/AnimatedFlowDiagram.tsx`,

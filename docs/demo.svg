@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 820" width="1240" height="820" role="img">
+<rect width="100%" height="100%" fill="#0b0f17"/>
+<text x="620.0" y="48" text-anchor="middle" font-family="system-ui,sans-serif" font-size="32" font-weight="700" fill="#eef2f8">AI-native SDLC loop</text>
+<defs>
+<marker id="a2dd4bf" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2dd4bf"/></marker>
+<marker id="a34d399" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34d399"/></marker>
+<marker id="a60a5fa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60a5fa"/></marker>
+<marker id="aa78bfa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/></marker>
+<marker id="ae5e7eb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e5e7eb"/></marker>
+<marker id="af87171" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f87171"/></marker>
+<marker id="afacc15" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#facc15"/></marker>
+<marker id="afb923c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fb923c"/></marker>
+</defs>
+<path id="e0" d="M740,163 Q813,152 846,195" fill="none" stroke="#a78bfa" stroke-width="2.2" stroke-dasharray="7 7" opacity="0.75" marker-end="url(#aa78bfa)"><animate attributeName="stroke-dashoffset" from="0" to="-14" dur="1.1s" repeatCount="indefinite"/></path>
+<text x="803" y="160" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#93a3bb">approved</text>
+<circle r="5" fill="#a78bfa"><animateMotion dur="4.4s" begin="-0.0s" repeatCount="indefinite"><mpath href="#e0"/></animateMotion></circle>
+<circle r="5" fill="#a78bfa"><animateMotion dur="4.4s" begin="-2.2s" repeatCount="indefinite"><mpath href="#e0"/></animateMotion></circle>
+<path id="e1" d="M1030,183 Q1057,169 1025,188" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="7 7" opacity="0.75" marker-end="url(#a34d399)"><animate attributeName="stroke-dashoffset" from="0" to="-14" dur="1.1s" repeatCount="indefinite"/></path>
+<text x="1042" y="171" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#93a3bb">scout</text>
+<circle r="5" fill="#34d399"><animateMotion dur="4.4s" begin="-0.7s" repeatCount="indefinite"><mpath href="#e1"/></animateMotion></circle>
+<circle r="5" fill="#34d399"><animateMotion dur="4.4s" begin="-2.9s" repeatCount="indefinite"><mpath href="#e1"/></animateMotion></circle>
+<path id="e2" d="M1033,180 Q1066,161 1039,175" fill="none" stroke="#60a5fa" stroke-width="2.2" stroke-dasharray="7 7" opacity="0.75" marker-end="url(#a60a5fa)"><animate attributeName="stroke-dashoffset" from="0" to="-14" dur="1.1s" repeatCount="indefinite"/></path>
+<circle r="5" fill="#60a5fa"><animateMotion dur="4.4s" begin="-1.4s" repeatCount="indefinite"><mpath href="#e2"/></animateMotion></circle>
+<circle r="5" fill="#60a5fa"><animateMotion dur="4.4s" begin="-3.6s" repeatCount="indefinite"><mpath href="#e2"/></animateMotion></circle>
+<path id="e3" d="M992,285 Q1050,344 1040,414" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="7 7" opacity="0.75" marker-end="url(#a34d399)"><animate attributeName="stroke-dashoffset" from="0" to="-14" dur="1.1s" repeatCount="indefinite"/></path>
+<circle r="5" fill="#34d399"><animateMotion dur="4.4s" begin="-2.1s" repeatCount="indefinite"><mpath href="#e3"/></animateMotion></circle>
+<circle r="5" fill="#34d399"><animateMotion dur="4.4s" begin="-4.3s" repeatCount="indefinite"><mpath href="#e3"/></animateMotion></circle>
+<path id="e4" d="M996,524 Q975,580 892,606" fill="none" stroke="#fb923c" stroke-width="2.2" stroke-dasharray="7 7" opacity="0.75" marker-end="url(#afb923c)"><animate attributeName="stroke-dashoffset" from="0" to="-14" dur="1.1s" repeatCount="indefinite"/></path>
+<circle r="5" fill="#fb923c"><animateMotion dur="4.4s" begin="-2.8s" repeatCount="indefinite"><mpath href="#e4"/></animateMotion></circle>
+<circle r="5" fill="#fb923c"><animateMotion dur="4.4s" begin="-5.0s" repeatCount="indefinite"><mpath href="#e4"/></animateMotion></circle>
+<path id="e5" d="M696,665 Q625,699 552,665" fill="none" stroke="#e5e7eb" stroke-width="2.2" stroke-dasharray="7 7" opacity="0.75" marker-end="url(#ae5e7eb)"><animate attributeName="stroke-dashoffset" from="0" to="-14" dur="1.1s" repeatCount="indefinite"/></path>
+<text x="624" y="676" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#93a3bb">report</text>
+<circle r="5" fill="#e5e7eb"><animateMotion dur="4.4s" begin="-3.5s" repeatCount="indefinite"><mpath href="#e5"/></animateMotion></circle>
+<circle r="5" fill="#e5e7eb"><animateMotion dur="4.4s" begin="-5.7s" repeatCount="indefinite"><mpath href="#e5"/></animateMotion></circle>
+<path id="e6" d="M359,614 Q276,589 254,532" fill="none" stroke="#f87171" stroke-width="2.2" stroke-dasharray="7 7" opacity="0.75" marker-end="url(#af87171)"><animate attributeName="stroke-dashoffset" from="0" to="-14" dur="1.1s" repeatCount="indefinite"/></path>
+<circle r="5" fill="#f87171"><animateMotion dur="4.4s" begin="-4.2s" repeatCount="indefinite"><mpath href="#e6"/></animateMotion></circle>
+<circle r="5" fill="#f87171"><animateMotion dur="4.4s" begin="-6.4s" repeatCount="indefinite"><mpath href="#e6"/></animateMotion></circle>
+<path id="e7" d="M197,422 Q187,353 245,293" fill="none" stroke="#facc15" stroke-width="2.2" stroke-dasharray="7 7" opacity="0.75" marker-end="url(#afacc15)"><animate attributeName="stroke-dashoffset" from="0" to="-14" dur="1.1s" repeatCount="indefinite"/></path>
+<text x="204" y="349" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#93a3bb">released</text>
+<circle r="5" fill="#facc15"><animateMotion dur="4.4s" begin="-4.9s" repeatCount="indefinite"><mpath href="#e7"/></animateMotion></circle>
+<circle r="5" fill="#facc15"><animateMotion dur="4.4s" begin="-7.1s" repeatCount="indefinite"><mpath href="#e7"/></animateMotion></circle>
+<path id="e8" d="M386,197 Q418,155 492,166" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-dasharray="7 7" opacity="0.75" marker-end="url(#a2dd4bf)"><animate attributeName="stroke-dashoffset" from="0" to="-14" dur="1.1s" repeatCount="indefinite"/></path>
+<text x="429" y="162" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#93a3bb">new intent.md</text>
+<circle r="5" fill="#2dd4bf"><animateMotion dur="4.4s" begin="-5.6s" repeatCount="indefinite"><mpath href="#e8"/></animateMotion></circle>
+<circle r="5" fill="#2dd4bf"><animateMotion dur="4.4s" begin="-7.8s" repeatCount="indefinite"><mpath href="#e8"/></animateMotion></circle>
+<g transform="translate(620,127)">
+<rect x="-120.0" y="-51.0" width="240" height="102" rx="18" fill="none" stroke="#a78bfa" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.9;0" keyTimes="0;0.15;1" dur="1.6s" begin="0.0s;0.0s+11.2s" repeatCount="indefinite"/></rect>
+<rect x="-116.0" y="-47.0" width="232" height="94" rx="16" fill="#131a29" stroke="#a78bfa" stroke-width="1.6"/>
+<text x="-100.0" y="8" font-size="23">🧭</text>
+<text x="-64.0" y="-12" font-family="system-ui,sans-serif" font-size="19" font-weight="650" fill="#eef2f8">Plan</text>
+<text x="-64.0" y="12" font-family="system-ui,sans-serif" font-size="13.5" font-weight="400" fill="#93a3bb">Opus · plan mode</text>
+<text x="-64.0" y="32" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#93a3bb">Main session drafts the plan</text>
+</g>
+<g transform="translate(974,234)">
+<rect x="-120.0" y="-51.0" width="240" height="102" rx="18" fill="none" stroke="#34d399" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.9;0" keyTimes="0;0.15;1" dur="1.6s" begin="1.6s;1.6s+11.2s" repeatCount="indefinite"/></rect>
+<rect x="-116.0" y="-47.0" width="232" height="94" rx="16" fill="#131a29" stroke="#34d399" stroke-width="1.6"/>
+<text x="-100.0" y="8" font-size="23">⌨️</text>
+<text x="-64.0" y="-12" font-family="system-ui,sans-serif" font-size="19" font-weight="650" fill="#eef2f8">Code</text>
+<text x="-64.0" y="12" font-family="system-ui,sans-serif" font-size="13.5" font-weight="400" fill="#93a3bb">Sonnet · opusplan</text>
+<text x="-64.0" y="32" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#93a3bb">Approved plan auto-switches model</text>
+</g>
+<g transform="translate(1090,129)">
+<rect x="-116.0" y="-47.0" width="232" height="94" rx="16" fill="#131a29" stroke="#60a5fa" stroke-width="1.6"/>
+<text x="-100.0" y="8" font-size="23">🔭</text>
+<text x="-64.0" y="-12" font-family="system-ui,sans-serif" font-size="19" font-weight="650" fill="#eef2f8">Explore</text>
+<text x="-64.0" y="12" font-family="system-ui,sans-serif" font-size="13.5" font-weight="400" fill="#93a3bb">Subagent</text>
+<text x="-64.0" y="32" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#93a3bb">Scouts code, keeps main context clean</text>
+</g>
+<g transform="translate(1061,473)">
+<rect x="-120.0" y="-51.0" width="240" height="102" rx="18" fill="none" stroke="#fb923c" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.9;0" keyTimes="0;0.15;1" dur="1.6s" begin="3.2s;3.2s+11.2s" repeatCount="indefinite"/></rect>
+<rect x="-116.0" y="-47.0" width="232" height="94" rx="16" fill="#131a29" stroke="#fb923c" stroke-width="1.6"/>
+<text x="-100.0" y="8" font-size="23">🌿</text>
+<text x="-64.0" y="-12" font-family="system-ui,sans-serif" font-size="19" font-weight="650" fill="#eef2f8">Worktrees</text>
+<text x="-64.0" y="12" font-family="system-ui,sans-serif" font-size="13.5" font-weight="400" fill="#93a3bb">One per task</text>
+<text x="-64.0" y="32" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#93a3bb">Tasks run in parallel, isolated</text>
+</g>
+<g transform="translate(816,665)">
+<rect x="-120.0" y="-51.0" width="240" height="102" rx="18" fill="none" stroke="#e5e7eb" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.9;0" keyTimes="0;0.15;1" dur="1.6s" begin="4.8s;4.8s+11.2s" repeatCount="indefinite"/></rect>
+<rect x="-116.0" y="-47.0" width="232" height="94" rx="16" fill="#131a29" stroke="#e5e7eb" stroke-width="1.6"/>
+<text x="-100.0" y="8" font-size="23">✅</text>
+<text x="-64.0" y="-12" font-family="system-ui,sans-serif" font-size="19" font-weight="650" fill="#eef2f8">Verifier</text>
+<text x="-64.0" y="12" font-family="system-ui,sans-serif" font-size="13.5" font-weight="400" fill="#93a3bb">Fresh context</text>
+<text x="-64.0" y="32" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#93a3bb">Runs the app, reports only</text>
+</g>
+<g transform="translate(424,665)">
+<rect x="-120.0" y="-51.0" width="240" height="102" rx="18" fill="none" stroke="#f87171" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.9;0" keyTimes="0;0.15;1" dur="1.6s" begin="6.4s;6.4s+11.2s" repeatCount="indefinite"/></rect>
+<rect x="-116.0" y="-47.0" width="232" height="94" rx="16" fill="#131a29" stroke="#f87171" stroke-width="1.6"/>
+<text x="-100.0" y="8" font-size="23">🛡️</text>
+<text x="-64.0" y="-12" font-family="system-ui,sans-serif" font-size="19" font-weight="650" fill="#eef2f8">Review + Security</text>
+<text x="-64.0" y="12" font-family="system-ui,sans-serif" font-size="13.5" font-weight="400" fill="#93a3bb">Every PR · periodic scan</text>
+<text x="-64.0" y="32" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#93a3bb">Code review grades, security sweeps</text>
+</g>
+<g transform="translate(179,473)">
+<rect x="-120.0" y="-51.0" width="240" height="102" rx="18" fill="none" stroke="#facc15" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.9;0" keyTimes="0;0.15;1" dur="1.6s" begin="8.0s;8.0s+11.2s" repeatCount="indefinite"/></rect>
+<rect x="-116.0" y="-47.0" width="232" height="94" rx="16" fill="#131a29" stroke="#facc15" stroke-width="1.6"/>
+<text x="-100.0" y="8" font-size="23">🚦</text>
+<text x="-64.0" y="-12" font-family="system-ui,sans-serif" font-size="19" font-weight="650" fill="#eef2f8">Production Gate</text>
+<text x="-64.0" y="12" font-family="system-ui,sans-serif" font-size="13.5" font-weight="400" fill="#93a3bb">Human approval</text>
+<text x="-64.0" y="32" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#93a3bb">Agent stops, release manager decides</text>
+</g>
+<g transform="translate(266,234)">
+<rect x="-120.0" y="-51.0" width="240" height="102" rx="18" fill="none" stroke="#2dd4bf" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0.9;0" keyTimes="0;0.15;1" dur="1.6s" begin="9.6s;9.6s+11.2s" repeatCount="indefinite"/></rect>
+<rect x="-116.0" y="-47.0" width="232" height="94" rx="16" fill="#131a29" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="-100.0" y="8" font-size="23">📡</text>
+<text x="-64.0" y="-12" font-family="system-ui,sans-serif" font-size="19" font-weight="650" fill="#eef2f8">Monitor</text>
+<text x="-64.0" y="12" font-family="system-ui,sans-serif" font-size="13.5" font-weight="400" fill="#93a3bb">Deterministic script</text>
+<text x="-64.0" y="32" font-family="system-ui,sans-serif" font-size="12" font-weight="400" fill="#93a3bb">Diagnoses only past a threshold</text>
+</g>
+</svg>

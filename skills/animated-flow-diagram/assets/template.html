@@ -71,6 +71,9 @@
   <button id="btn-speed" type="button">Speed 1×</button>
   <button id="btn-theme" type="button">Light</button>
   <button id="btn-aspect" type="button">9:16</button>
+  <button id="btn-png" type="button">PNG</button>
+  <button id="btn-svg" type="button">SVG</button>
+  <button id="btn-mermaid" type="button">Mermaid</button>
 </div>
 
 <script>
@@ -383,6 +386,101 @@ document.getElementById("btn-aspect").addEventListener("click", ev => {
   portrait = !portrait;
   ev.target.textContent = portrait ? "16:9" : "9:16";
   render();
+});
+
+// ---- export: PNG / SVG snapshot + Mermaid source ----
+function slug() {
+  return (spec.title || "diagram").toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "diagram";
+}
+function download(name, blob) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function exportSvgString() {
+  const { W, H } = dims();
+  const cs = getComputedStyle(document.documentElement);
+  const v = name => cs.getPropertyValue(name).trim();
+  const svg = stage.querySelector("svg").cloneNode(true);
+  svg.setAttribute("xmlns", SVGNS);
+  svg.setAttribute("width", W);
+  svg.setAttribute("height", H);
+  const style = document.createElementNS(SVGNS, "style");
+  style.textContent =
+    `text{font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,"PingFang SC","Microsoft YaHei",sans-serif}` +
+    `.edge-path{fill:none;stroke-width:2.2;stroke-dasharray:7 7;opacity:.75}` +
+    `.edge-path.hot{opacity:1;stroke-width:3}` +
+    `.edge-label{font-size:13px;fill:${v("--muted")};text-anchor:middle;paint-order:stroke;stroke:${v("--bg")};stroke-width:5px;stroke-linejoin:round}` +
+    `.node rect{fill:${v("--surface")};stroke-width:1.6}` +
+    `.node.active rect{stroke-width:3}` +
+    `.node text{fill:${v("--text")}}` +
+    `.node .n-title{font-size:19px;font-weight:650}` +
+    `.node .n-sub{font-size:13.5px;fill:${v("--muted")}}` +
+    `.node .n-desc{font-size:12px;fill:${v("--muted")}}` +
+    `.node .n-icon{font-size:23px}`;
+  svg.insertBefore(style, svg.firstChild);
+  const bg = document.createElementNS(SVGNS, "rect");
+  bg.setAttribute("width", W); bg.setAttribute("height", H);
+  bg.setAttribute("fill", v("--bg"));
+  svg.insertBefore(bg, style.nextSibling);
+  if (spec.title) {
+    const t = document.createElementNS(SVGNS, "text");
+    t.setAttribute("x", W / 2); t.setAttribute("y", 44);
+    t.setAttribute("text-anchor", "middle");
+    t.setAttribute("font-size", "30"); t.setAttribute("font-weight", "700");
+    t.setAttribute("fill", v("--text"));
+    t.textContent = spec.title;
+    svg.appendChild(t);
+  }
+  return new XMLSerializer().serializeToString(svg);
+}
+document.getElementById("btn-svg").addEventListener("click", () => {
+  download(slug() + ".svg",
+    new Blob([exportSvgString()], { type: "image/svg+xml" }));
+});
+document.getElementById("btn-png").addEventListener("click", () => {
+  const { W, H } = dims();
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = W * 2; canvas.height = H * 2;
+    canvas.getContext("2d").drawImage(img, 0, 0, W * 2, H * 2);
+    canvas.toBlob(b => download(slug() + ".png", b), "image/png");
+  };
+  img.src = "data:image/svg+xml;charset=utf-8," +
+    encodeURIComponent(exportSvgString());
+});
+function mermaidSource() {
+  const dir = (spec.layout === "linear" && portrait) ? "TD" : "LR";
+  const esc = t => String(t || "").replace(/"/g, "'");
+  const lines = [`flowchart ${dir}`];
+  for (const n of nodes) {
+    const label = n.subtitle ? `${esc(n.title)}<br/>${esc(n.subtitle)}`
+                             : esc(n.title);
+    lines.push(`  ${n.id}["${label}"]`);
+  }
+  for (const e of edges) {
+    lines.push(e.label ? `  ${e.from} -->|${esc(e.label)}| ${e.to}`
+                       : `  ${e.from} --> ${e.to}`);
+  }
+  nodes.forEach((n, i) => {
+    const c = (byId.get(n.id) || {}).color;
+    if (c) lines.push(`  style ${n.id} stroke:${c},stroke-width:2px`);
+  });
+  return lines.join("\n") + "\n";
+}
+document.getElementById("btn-mermaid").addEventListener("click", async ev => {
+  const src = mermaidSource();
+  try {
+    await navigator.clipboard.writeText(src);
+    ev.target.textContent = "Copied!";
+    setTimeout(() => { ev.target.textContent = "Mermaid"; }, 1600);
+  } catch {
+    download(slug() + ".mmd", new Blob([src], { type: "text/plain" }));
+  }
 });
 
 render();

@@ -25,8 +25,9 @@ renderer does layout and animation.
    `<name>.html` and replace the line `const SPEC = /*__SPEC__*/ null;`
    with `const SPEC = <the spec JSON>;`. The result is a single
    self-contained file — no dependencies, works offline, screen-records
-   well. It includes play/pause, step, speed, dark/light theme, and a 9:16
-   record mode.
+   well. It includes play/pause, step, speed, dark/light theme, a 9:16
+   record mode, and export buttons (PNG/SVG snapshot, Mermaid source to
+   clipboard) — mention these when delivering.
 4. **React + TypeScript (when asked, or when embedding in a project).**
    Copy the `AnimatedFlowDiagram.tsx` component from the skill repository
    (https://github.com/erichaick/animated-flow-diagram, `assets/react/`)
