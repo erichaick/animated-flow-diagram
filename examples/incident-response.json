@@ -1,0 +1,24 @@
+{
+  "title": "Incident Response Loop",
+  "subtitle": "Detect, mitigate, learn, prevent",
+  "layout": "loop",
+  "nodes": [
+    { "id": "detect", "title": "Detect", "subtitle": "Alerts · SLO burn", "icon": "🚨", "color": "#f87171" },
+    { "id": "triage", "title": "Triage", "subtitle": "Severity · owner", "icon": "🧭", "color": "#fb923c" },
+    { "id": "mitigate", "title": "Mitigate", "subtitle": "Rollback · scale", "icon": "🛠️", "color": "#facc15" },
+    { "id": "comms", "title": "Communicate", "subtitle": "Status page", "icon": "📣", "color": "#60a5fa" },
+    { "id": "resolve", "title": "Resolve", "subtitle": "Verify recovery", "icon": "✅", "color": "#34d399" },
+    { "id": "postmortem", "title": "Postmortem", "subtitle": "Blameless review", "icon": "📝", "color": "#a78bfa" },
+    { "id": "harden", "title": "Harden", "subtitle": "Fix root cause", "icon": "🛡️", "color": "#2dd4bf" }
+  ],
+  "edges": [
+    { "from": "detect", "to": "triage" },
+    { "from": "triage", "to": "mitigate" },
+    { "from": "mitigate", "to": "comms" },
+    { "from": "comms", "to": "resolve" },
+    { "from": "resolve", "to": "postmortem" },
+    { "from": "postmortem", "to": "harden", "label": "action items" },
+    { "from": "harden", "to": "detect", "label": "better alerts" }
+  ],
+  "sequence": ["detect", "triage", "mitigate", "comms", "resolve", "postmortem", "harden"]
+}

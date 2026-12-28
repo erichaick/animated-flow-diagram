@@ -70,6 +70,27 @@ node only when auto-layout puts it in the wrong place.
 - Don't invent steps the user didn't describe. If you add a connective
   step for readability, say so when delivering.
 
+## Importing Mermaid
+
+When the user pastes a Mermaid flowchart (or points at a `.mmd` file or a
+fenced `mermaid` block) and wants it animated, convert it to a spec:
+
+- Each Mermaid node id becomes a spec node; the label becomes `title`
+  (split on `<br/>` into `title` + `subtitle`). Strip quotes and shape
+  brackets (`[]`, `()`, `{}`, `(())`).
+- Each `-->` becomes an edge; `-->|label|` keeps its label. `---` and
+  `-.->` become edges too (note dashed intent in the label if it matters).
+- A cycle in the graph → `loop` layout; a central node with many spokes →
+  `hub`; otherwise `branch` (or `linear` for a simple chain).
+- `subgraph` members: pick the member the rest connect through as parent
+  and mark the others `branchOf` it, or fold the subgraph name into
+  subtitles. Don't drop nodes silently — if the source has more than
+  ~10 nodes, ask which to keep or split into two diagrams.
+- Assign colours by meaning (see `references/spec.md` palette), add icons
+  sparingly, and set `sequence` to the main path through the graph.
+- Deliver the animated HTML plus the spec, and offer the Mermaid export
+  button for round-tripping back.
+
 ## Files
 
 - `assets/template.html` — self-contained HTML renderer (spec goes in).

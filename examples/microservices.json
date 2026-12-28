@@ -1,0 +1,24 @@
+{
+  "title": "Microservices Request Flow",
+  "subtitle": "One API call through the platform",
+  "layout": "hub",
+  "nodes": [
+    { "id": "gateway", "title": "API Gateway", "subtitle": "Auth · rate limit", "icon": "🚪", "color": "#a78bfa", "role": "hub" },
+    { "id": "web", "title": "Web App", "subtitle": "React frontend", "icon": "🖥️", "color": "#60a5fa" },
+    { "id": "orders", "title": "Orders", "subtitle": "Checkout service", "icon": "🧾", "color": "#34d399" },
+    { "id": "payments", "title": "Payments", "subtitle": "Card processing", "icon": "💳", "color": "#fb923c" },
+    { "id": "inventory", "title": "Inventory", "subtitle": "Stock levels", "icon": "📦", "color": "#2dd4bf" },
+    { "id": "notify", "title": "Notifications", "subtitle": "Email · push", "icon": "🔔", "color": "#f472b6" },
+    { "id": "db", "title": "Database", "subtitle": "Postgres", "icon": "🗄️", "color": "#e5e7eb" }
+  ],
+  "edges": [
+    { "from": "web", "to": "gateway", "label": "HTTPS" },
+    { "from": "gateway", "to": "orders" },
+    { "from": "gateway", "to": "payments" },
+    { "from": "gateway", "to": "inventory" },
+    { "from": "orders", "to": "db" },
+    { "from": "payments", "to": "notify", "label": "receipt" },
+    { "from": "gateway", "to": "web", "label": "response" }
+  ],
+  "sequence": ["web", "gateway", "orders", "payments", "inventory", "notify", "db"]
+}

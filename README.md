@@ -43,6 +43,23 @@ the repo.
 **Live demo:** open `examples/sdlc-loop.html` in a browser, or see the
 [hosted demo](https://erichaick.github.io/animated-flow-diagram/).
 
+## Gallery
+
+Ready-made presets in [`examples/`](examples/) — open the HTML to play
+with each one, or ask your agent to adapt the JSON:
+
+| Preset | Layout | Shows |
+| --- | --- | --- |
+| [AI-native SDLC loop](examples/sdlc-loop.html) | loop | Agent workflow with human gate + monitor |
+| [Deploy pipeline](examples/deploy-pipeline.json) | linear | Merge → production with approval |
+| [RAG pipeline](examples/rag-pipeline.html) | branch | Retrieval-augmented generation |
+| [Microservices](examples/microservices.html) | hub | API gateway request flow |
+| [Incident response](examples/incident-response.html) | loop | Detect → harden cycle |
+
+Already have a Mermaid flowchart? Paste it to your agent and ask for the
+animated version — the skill converts it, and the **Mermaid** button
+exports back.
+
 ## Use
 
 Ask your agent for a diagram in plain language:

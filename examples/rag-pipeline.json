@@ -1,0 +1,27 @@
+{
+  "title": "RAG Pipeline",
+  "subtitle": "Retrieval-augmented generation, from question to grounded answer",
+  "layout": "branch",
+  "nodes": [
+    { "id": "user", "title": "User Question", "subtitle": "Chat / API", "icon": "💬", "color": "#60a5fa" },
+    { "id": "embed", "title": "Embed Query", "subtitle": "Embedding model", "icon": "🧬", "color": "#a78bfa" },
+    { "id": "search", "title": "Vector Search", "subtitle": "Top-k chunks", "icon": "🔎", "color": "#2dd4bf" },
+    { "id": "rerank", "title": "Rerank", "subtitle": "Cross-encoder", "icon": "🎯", "color": "#fb923c" },
+    { "id": "prompt", "title": "Build Prompt", "subtitle": "Context + question", "icon": "🧩", "color": "#facc15" },
+    { "id": "llm", "title": "LLM Generate", "subtitle": "Streamed answer", "icon": "🤖", "color": "#34d399" },
+    { "id": "cite", "title": "Citations", "subtitle": "Source links", "icon": "🔗", "color": "#f472b6" },
+    { "id": "ingest", "title": "Ingestion", "subtitle": "Chunk · embed · index", "icon": "📥", "color": "#94a3b8", "branchOf": "search" }
+  ],
+  "edges": [
+    { "from": "user", "to": "embed" },
+    { "from": "embed", "to": "search" },
+    { "from": "search", "to": "rerank", "label": "top 50" },
+    { "from": "rerank", "to": "prompt", "label": "top 5" },
+    { "from": "user", "to": "prompt", "label": "question" },
+    { "from": "prompt", "to": "llm" },
+    { "from": "llm", "to": "cite" },
+    { "from": "cite", "to": "user", "label": "answer" },
+    { "from": "ingest", "to": "search", "label": "index" }
+  ],
+  "sequence": ["user", "embed", "search", "rerank", "prompt", "llm", "cite"]
+}
