@@ -74,6 +74,7 @@
   <button id="btn-png" type="button">PNG</button>
   <button id="btn-svg" type="button">SVG</button>
   <button id="btn-mermaid" type="button">Mermaid</button>
+  <button id="btn-video" type="button">Video</button>
 </div>
 
 <script>
@@ -459,6 +460,9 @@ function exportSvgString() {
     t.textContent = spec.title;
     svg.appendChild(t);
   }
+  const dash = -((performance.now() / 1100 * 14) % 14);
+  svg.querySelectorAll(".edge-path").forEach(p =>
+    p.setAttribute("style", `stroke-dashoffset:${dash.toFixed(1)}`));
   return new XMLSerializer().serializeToString(svg);
 }
 document.getElementById("btn-svg").addEventListener("click", () => {
@@ -505,6 +509,51 @@ document.getElementById("btn-mermaid").addEventListener("click", async ev => {
   } catch {
     download(slug() + ".mmd", new Blob([src], { type: "text/plain" }));
   }
+});
+
+// ---- video export: record one full sequence loop to WebM/MP4 ----
+document.getElementById("btn-video").addEventListener("click", async ev => {
+  const btn = ev.target;
+  if (btn.disabled) return;
+  const mime = ["video/webm;codecs=vp9", "video/webm;codecs=vp8",
+                "video/webm", "video/mp4"]
+    .find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m));
+  if (!mime) { btn.textContent = "Video N/A"; return; }
+  btn.disabled = true;
+  const wasPlaying = playing;
+  playing = true; syncPlay();
+  const { W, H } = dims();
+  const canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  const rec = new MediaRecorder(canvas.captureStream(30),
+    { mimeType: mime, videoBitsPerSecond: 8_000_000 });
+  const chunks = [];
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  const done = new Promise(r => { rec.onstop = r; });
+  const durationMs = Math.min(12000,
+    Math.max(4000, sequence.length * 1600));
+  const t0 = performance.now();
+  rec.start(200);
+  while (performance.now() - t0 < durationMs) {
+    const frameStart = performance.now();
+    const img = new Image();
+    img.src = "data:image/svg+xml;charset=utf-8," +
+      encodeURIComponent(exportSvgString());
+    await img.decode().catch(() => {});
+    ctx.drawImage(img, 0, 0, W, H);
+    const pct = Math.round((performance.now() - t0) / durationMs * 100);
+    btn.textContent = `Recording ${pct}%`;
+    const wait = 1000 / 30 - (performance.now() - frameStart);
+    if (wait > 0) await new Promise(r => setTimeout(r, wait));
+  }
+  rec.stop();
+  await done;
+  const ext = mime.includes("mp4") ? "mp4" : "webm";
+  download(slug() + "." + ext, new Blob(chunks, { type: mime }));
+  playing = wasPlaying; syncPlay();
+  btn.disabled = false;
+  btn.textContent = "Video";
 });
 
 render();

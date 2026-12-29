@@ -78,7 +78,8 @@ The agent writes a JSON spec, renders it, and hands you:
   offline. Includes play/pause, step, speed, dark/light theme, a 9:16
   record mode for screen-recording vertical video, and one-click export:
   **PNG** and **SVG** snapshots for docs/slides, and **Mermaid** source
-  (copied to clipboard) for wikis and READMEs.
+  (copied to clipboard) for wikis and READMEs, and **Video** — records
+  one full loop to WebM (MP4 on Safari) for Reels, X, and slides.
 - **`<name>.json`** — the spec. Hand-edit it and ask the agent to
   re-render, or tweak colours/labels yourself.
 - **React + TypeScript** (on request) — `assets/react/AnimatedFlowDiagram.tsx`,

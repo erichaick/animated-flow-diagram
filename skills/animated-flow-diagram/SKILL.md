@@ -27,7 +27,7 @@ renderer does layout and animation.
    self-contained file — no dependencies, works offline, screen-records
    well. It includes play/pause, step, speed, dark/light theme, a 9:16
    record mode, and export buttons (PNG/SVG snapshot, Mermaid source to
-   clipboard) — mention these when delivering.
+   clipboard, Video recording of one full loop) — mention these when delivering.
 4. **React + TypeScript (when asked, or when embedding in a project).**
    Copy the `AnimatedFlowDiagram.tsx` component from the skill repository
    (https://github.com/erichaick/animated-flow-diagram, `assets/react/`)
